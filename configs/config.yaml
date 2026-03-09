@@ -1,0 +1,24 @@
+server:
+  port: 8080
+  environment: "development"
+
+redis:
+  host: "localhost"
+  port: 6379
+  password: ""
+  db: 0
+
+# Rate Limit Strategy: Sliding Window
+# Limits are defined per "Tier"
+limiter:
+  enabled: true
+  tiers:
+    free:
+      limit: 10
+      window_seconds: 60
+    premium:
+      limit: 100
+      window_seconds: 60
+    internal:
+      limit: 1000
+      window_seconds: 60
